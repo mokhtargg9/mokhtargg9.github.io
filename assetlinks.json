@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "io.github.mokhtargg9.twa",
-        "sha256_cert_fingerprints": ["86:CB:BD:20:50:13:B8:04:F3:A9:03:81:47:D7:B9:F5:0F:43:57:47:58:6A:51:FF:1D:58:9D:3D:80:9A:DB:63"]
+        "package_name": "com.khaleekfibaitak.app",
+        "sha256_cert_fingerprints": ["A8:7E:A3:C5:E8:26:09:91:9F:62:95:A1:28:04:1F:DD:40:08:ED:30:BF:ED:33:A1:15:A6:C3:9F:A5:69:58:D1"]
       }
     }]
