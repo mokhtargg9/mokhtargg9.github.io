@@ -36,9 +36,12 @@ function total(){let n=0,sum=0;cart.forEach((q,x)=>{n+=q;sum+=q*(parseFloat(x.p)
 function shrink(file,x){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,320/Math.max(im.width,im.height)),v=document.createElement('canvas');v.width=im.width*k;v.height=im.height*k;const g=v.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,v.width,v.height);g.drawImage(im,0,0,v.width,v.height);x.img=v.toDataURL('image/jpeg',.7);draw()};im.src=r.result};r.readAsDataURL(file)}
 let cat=-1;
 function chips(){const C=$('cats');C.textContent='';['الكل',...S.map(g=>g.c)].forEach((t,i)=>{const b=el('button',t,i-1===cat?'on':'');b.onclick=()=>{cat=i-1;$('q').value='';chips();draw();$('list').scrollIntoView()};C.append(b)})}
-function draw(){const L=$('list'),q=$('q').value.trim();L.textContent='';S.forEach((g,k)=>{if(cat>-1&&!q&&k!==cat)return;const m=g.i.filter(x=>x.n.includes(q));if(!m.length)return;L.append(el('h2',g.c));m.forEach(x=>{const d=el('div','','card'+(x.off?' off':''));
+let warned=false;
+function keep(){if(!ADMIN)return;try{localStorage.setItem('khalik_admin',JSON.stringify(S))}catch(e){if(!warned){warned=true;alert('الذاكرة امتلأت، نزّل الملف الجديد قبل ما تقفل الصفحة')}}}
+if(ADMIN){try{const o=JSON.parse(localStorage.getItem('khalik_admin'));if(o)S.splice(0,S.length,...o)}catch(e){}}
+function draw(){keep();const L=$('list'),q=$('q').value.trim();L.textContent='';S.forEach((g,k)=>{if(cat>-1&&!q&&k!==cat)return;const m=g.i.filter(x=>x.n.includes(q));if(!m.length)return;L.append(el('h2',g.c));m.forEach(x=>{const d=el('div','','card'+(x.off?' off':''));
 if(x.img){const im=el('img');im.src=x.img;im.alt=x.n;d.append(im)}else d.append(el('div','🛒','noimg'));d.append(el('b',x.n));
-if(ADMIN){const p=el('input'),f=el('input'),b=el('button',x.off?'غير متوفر':'متوفر');p.value=x.p;p.placeholder='السعر';p.inputMode='numeric';p.oninput=()=>x.p=p.value;f.type='file';f.accept='image/*';f.onchange=()=>f.files[0]&&shrink(f.files[0],x);b.onclick=()=>{x.off=!x.off;draw()};d.append(p,f,b)}
+if(ADMIN){const p=el('input'),f=el('input'),b=el('button',x.off?'غير متوفر':'متوفر');p.value=x.p;p.placeholder='السعر';p.inputMode='numeric';p.oninput=()=>{x.p=p.value;keep()};f.type='file';f.accept='image/*';f.onchange=()=>f.files[0]&&shrink(f.files[0],x);b.onclick=()=>{x.off=!x.off;draw()};d.append(p,f,b)}
 else{d.append(el('span',x.p?x.p+' جنيه':'السعر عند الطلب'));if(x.off)d.append(el('span','غير متوفر'));else{const r=el('div','','qty'),a=el('button','+'),s=el('button','−'),n=el('b',cart.get(x)||0);const set=v=>{v>0?cart.set(x,v):cart.delete(x);n.textContent=Math.max(v,0);total()};a.onclick=()=>set((cart.get(x)||0)+1);s.onclick=()=>set((cart.get(x)||0)-1);r.append(a,n,s);d.append(r)}}
 L.append(d)})})}
 $('q').oninput=draw;chips();
